@@ -2,23 +2,241 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Testriq — Exam Preparation</title>
-<meta name="description" content="Testriq: IELTS, SAT and PTE practice with a live AI speaking examiner and instant writing feedback.">
-<meta name="theme-color" content="#172443">
-<link rel="canonical" href="https://adibbhuiyann.github.io/testriq/">
-<link rel="icon" href="/testriq/icon.svg">
-<meta http-equiv="refresh" content="0; url=/testriq/">
-<script>
-  // Open the Testriq app, keeping any ?query or #hash from the link.
-  location.replace('/testriq/' + location.search + location.hash);
-</script>
-<style>
-  body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f4f6fb;color:#17213a;font:16px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,sans-serif;text-align:center}
-  a{color:#3968f5;font-weight:600}
-</style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Testriq, IELTS speaking practice with an examiner who listens</title>
+<meta name="description" content="Practise IELTS speaking out loud with an AI examiner, see a live band after every answer, and take full mock exams. SAT and PTE too.">
+<meta name="theme-color" content="#10172b">
+<link rel="icon" href="img/icon-64.png" sizes="64x64">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600&family=Russo+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
-  <p>Opening Testriq… <a href="/testriq/">Tap here if nothing happens</a>.</p>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="mast">
+  <nav class="bar" aria-label="Main">
+    <a class="brand" href="#top" aria-label="Testriq home"><img src="img/icon-96.png" width="36" height="36" alt=""><span>Testriq</span></a>
+    <ul class="links">
+      <li><a href="#examiner">The examiner</a></li>
+      <li><a href="#band">Live band</a></li>
+      <li><a href="#library">Tests</a></li>
+      <li><a href="#mock">Mock exam</a></li>
+    </ul>
+    <a class="btn btn--line" href="https://adibbhuiyann.github.io/testriq/">Open the app</a>
+    <details class="menu">
+      <summary>Menu</summary>
+      <ul>
+        <li><a href="#examiner">The examiner</a></li>
+        <li><a href="#band">Live band</a></li>
+        <li><a href="#library">Tests</a></li>
+        <li><a href="#mock">Mock exam</a></li>
+        <li><a href="#get">Get Testriq</a></li>
+      </ul>
+    </details>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero" id="top" aria-labelledby="hero-h">
+    <div class="hud" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="stage container">
+      <p class="giant giant--a rise" style="--i:0" aria-hidden="true">Test</p>
+      <figure class="ask rise" style="--i:2">
+        <div class="ask-who">
+          <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          <span>Sajid Shahriar, your examiner</span>
+        </div>
+        <blockquote><p>Could you tell me your full name, please?</p></blockquote>
+        <figcaption><span class="turn turn--speak">Asking</span><span class="turn turn--you">Your turn</span></figcaption>
+      </figure>
+      <p class="giant giant--b rise" style="--i:1" aria-hidden="true">riq</p>
+      <div class="hero-copy rise" style="--i:4">
+        <h1 id="hero-h">An examiner who really listens.</h1>
+        <p class="lede">Practise IELTS speaking out loud and see your band after every answer.</p>
+        <div class="actions">
+          <a class="btn" href="https://adibbhuiyann.github.io/testriq/">Start a speaking test</a>
+          <a class="text-link" href="#get">Android and Windows</a>
+        </div>
+      </div>
+      <p class="tag rise" style="--i:3"><b class="num">120</b><span>speaking tests, no question repeated</span></p>
+    </div>
+  </section>
+
+  <section class="sec sec--chalk examiner" id="examiner" aria-labelledby="ex-h">
+    <div class="container ex-grid">
+      <div class="ex-copy">
+        <h2 id="ex-h">It remembers what you said.</h2>
+        <p class="intro">Follow-ups come from your own words.</p>
+        <dl class="facts">
+          <div><dt>Two voices</dt><dd>Sajid Shahriar, male. Jishad Mozmder, female.</dd></div>
+        </dl>
+      </div>
+      <figure class="talk">
+        <ol>
+          <li class="you"><span class="who">You, Part 1</span><p>I cook for my family every weekend.</p></li>
+          <li class="you"><span class="who">You, later</span><p>Honestly, I hardly ever cook.</p></li>
+          <li class="ex"><span class="who">Sajid Shahriar</span><p>Earlier you told me you cook every weekend. Now you say you hardly ever cook. Has your opinion changed?</p></li>
+        </ol>
+        <figcaption>A sample exchange.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sec sec--chalk band" id="band" aria-labelledby="band-h">
+    <div class="container">
+      <div class="band-head">
+        <h2 id="band-h">A band after every answer.</h2>
+        <p class="intro">The live judge scores each answer on the four IELTS criteria.</p>
+      </div>
+      <ol class="scale" aria-label="The band scale the live judge uses, from 3 to 9">
+        <li>3</li><li>4</li><li>5</li><li>6</li><li>7</li><li>8</li><li>9</li>
+      </ol>
+      <dl class="criteria">
+        <div><dt>Fluency</dt><dd>Speaking rate, pauses and linking words.</dd></div>
+        <div><dt>Vocabulary</dt><dd>Range, less common words and idioms.</dd></div>
+        <div><dt>Grammar</dt><dd>Your structures and your slips.</dd></div>
+        <div><dt>Pronunciation</dt><dd>Marked from a recording of your voice.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="sec library" id="library" aria-labelledby="lib-h">
+    <div class="container lib-grid">
+      <div class="lib-copy">
+        <h2 id="lib-h">755 tests. Three exams.</h2>
+        <p class="intro">IELTS Academic, Digital SAT and PTE Academic in one practice library.</p>
+        <a class="text-link" href="https://adibbhuiyann.github.io/testriq/">Open the practice library</a>
+      </div>
+      <div class="mosaic" data-loop>
+        <div class="col col--up"><div class="reel">
+          <div class="set">
+            <p class="tile tile--medium"><b class="num">30</b><span>Listening tests per part</span></p>
+            <figure class="tile tile--shot" data-slot="lib-live" data-kind="product" data-alt="The live band during a speaking test"><img src="img/live-band.webp" width="600" height="750" alt="Testriq's live band at 7.5 with fluency, vocabulary, grammar and pronunciation bars"></figure>
+            <p class="tile tile--hard"><b class="num">30</b><span>Full mock tests</span></p>
+          </div>
+          <div class="set" aria-hidden="true">
+            <p class="tile tile--medium"><b>30</b><span>Listening tests per part</span></p>
+            <figure class="tile tile--shot"><img src="img/live-band.webp" width="600" height="750" alt=""></figure>
+            <p class="tile tile--hard"><b>30</b><span>Full mock tests</span></p>
+          </div>
+        </div></div>
+        <div class="col col--down"><div class="reel">
+          <div class="set">
+            <figure class="tile tile--shot" data-slot="lib-examiners" data-kind="product" data-alt="Choosing between the two examiners"><img src="img/examiners.webp" width="600" height="750" alt="Choosing Sajid Shahriar or Jishad Mozmder as the speaking examiner"></figure>
+            <p class="tile tile--easy"><b class="num">100</b><span>Grammar tests</span></p>
+            <p class="tile tile--expert"><b class="num">90</b><span>Digital SAT tests</span></p>
+          </div>
+          <div class="set" aria-hidden="true">
+            <figure class="tile tile--shot"><img src="img/examiners.webp" width="600" height="750" alt=""></figure>
+            <p class="tile tile--easy"><b>100</b><span>Grammar tests</span></p>
+            <p class="tile tile--expert"><b>90</b><span>Digital SAT tests</span></p>
+          </div>
+        </div></div>
+        <div class="col col--up col--slow"><div class="reel">
+          <div class="set">
+            <p class="tile tile--advanced"><b class="num">35</b><span>PTE Academic tests</span></p>
+            <figure class="tile tile--shot" data-slot="lib-library" data-kind="product" data-alt="The practice library list"><img src="img/library.webp" width="600" height="750" alt="The practice library with 755 tests and filters by exam and skill"></figure>
+            <p class="tile tile--night"><b class="num">40</b><span>Full reading tests</span></p>
+          </div>
+          <div class="set" aria-hidden="true">
+            <p class="tile tile--advanced"><b>35</b><span>PTE Academic tests</span></p>
+            <figure class="tile tile--shot"><img src="img/library.webp" width="600" height="750" alt=""></figure>
+            <p class="tile tile--night"><b>40</b><span>Full reading tests</span></p>
+          </div>
+        </div></div>
+        <button class="loop-toggle" type="button" data-loop-toggle>Pause</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--night levels" id="levels" aria-labelledby="lv-h">
+    <div class="container">
+      <h2 id="lv-h">100 grammar tests, five levels.</h2>
+      <ol class="stairs" aria-label="Grammar and vocabulary levels, from Easy at about band 5 to Expert at about band 9">
+        <li style="--b:5" class="st st--easy"><b>Easy</b><span>Tests 1 to 20</span><em>about band 5</em></li>
+        <li style="--b:6" class="st st--medium"><b>Medium</b><span>Tests 21 to 40</span><em>about band 6</em></li>
+        <li style="--b:7" class="st st--hard"><b>Hard</b><span>Tests 41 to 60</span><em>about band 7</em></li>
+        <li style="--b:8" class="st st--advanced"><b>Advanced</b><span>Tests 61 to 80</span><em>about band 8</em></li>
+        <li style="--b:9" class="st st--expert"><b>Expert</b><span>Tests 81 to 100</span><em>about band 9</em></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec sec--night mock" id="mock" aria-labelledby="mock-h">
+    <div class="container">
+      <div class="mock-head">
+        <h2 id="mock-h">Test day, at your desk.</h2>
+        <p class="intro">All four papers back to back, a one-minute break between them, then one overall band.</p>
+        <p class="big num">2&nbsp;h&nbsp;45<small>&nbsp;min</small></p>
+      </div>
+      <ol class="run" aria-label="The four papers of a mock exam, with their length in minutes">
+        <li style="--m:30"><b>Listening</b><i class="len"><span class="num">30 min</span></i><span class="what">4 parts, 40 questions</span></li>
+        <li style="--m:60"><b>Reading</b><i class="len"><span class="num">60 min</span></i><span class="what">3 passages, 40 questions</span></li>
+        <li style="--m:60"><b>Writing</b><i class="len"><span class="num">60 min</span></i><span class="what">Task 1 and Task 2</span></li>
+        <li style="--m:14"><b>Speaking</b><i class="len"><span class="num">14 min</span></i><span class="what">Parts 1 to 3</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec sec--chalk notebook" id="notebook" aria-labelledby="nb-h">
+    <div class="container nb-grid">
+      <h2 id="nb-h">Every mistake comes back.</h2>
+      <p class="intro">Corrections, missed questions and better words go into a notebook.</p>
+      <figure class="spaced">
+        <ol aria-label="Review days after a mistake">
+          <li style="--d:1;--p:0"><span>1</span></li><li style="--d:2;--p:1"><span>2</span></li><li style="--d:4;--p:2"><span>4</span></li>
+          <li style="--d:8;--p:3"><span>8</span></li><li style="--d:16;--p:4"><span>16</span></li><li style="--d:32;--p:5"><span>32</span></li>
+        </ol>
+        <figcaption>Days after the mistake that it comes back for review.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sec get" id="get" aria-labelledby="get-h">
+    <div class="container">
+      <h2 id="get-h">Speak your first answer today.</h2>
+      <ul class="platforms">
+        <li><b>Browser</b><span>Works now on phones and computers.</span><a class="btn btn--chalk" href="https://adibbhuiyann.github.io/testriq/">Start a speaking test</a></li>
+        <li><b>Android</b><span>Coming to Google Play.</span></li>
+        <li><b>Windows</b><span>Desktop app. <span class="fill" data-fill="windows-link">Download link to come</span></span></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="container foot-grid">
+    <p class="foot-mark"><img src="img/icon-96.png" width="44" height="44" alt=""><span>Testriq</span></p>
+    <p class="foot-by">An exam practice app by Symetree.</p>
+    <ul class="foot-links">
+      <li><a href="https://adibbhuiyann.github.io/testriq/privacy.html">Privacy policy</a></li>
+      <li><a href="https://adibbhuiyann.github.io/testriq/privacy.html#delete-account">Delete your account</a></li>
+      <li><a href="mailto:symetree4@gmail.com">symetree4@gmail.com</a></li>
+    </ul>
+    <p class="foot-note">Original practice content, not official IELTS, British Council, IDP, Cambridge, College Board or Pearson material. Scores are estimates.</p>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('[data-loop]').forEach((el) => {
+  const btn = el.querySelector('[data-loop-toggle]');
+  const s = { seen: false, hover: false, focus: false, held: matchMedia('(prefers-reduced-motion: reduce)').matches };
+  const sync = () => {
+    const run = s.seen && !s.hover && !s.focus && !s.held;
+    el.classList.toggle('is-running', run);
+    btn.textContent = s.held ? 'Play' : 'Pause';
+    btn.setAttribute('aria-pressed', String(s.held));
+  };
+  btn.addEventListener('click', () => { s.held = !s.held; sync(); });
+  [['pointerenter', 'hover', true], ['pointerleave', 'hover', false], ['focusin', 'focus', true], ['focusout', 'focus', false]].forEach(([t, k, v]) => el.addEventListener(t, () => { s[k] = v; sync(); }));
+  new IntersectionObserver(([e]) => { s.seen = e.isIntersecting; sync(); }).observe(el);
+});
+</script>
+<script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
+document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
 </body>
 </html>
