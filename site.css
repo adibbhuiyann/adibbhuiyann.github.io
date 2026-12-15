@@ -1,5 +1,5 @@
 /* Hallmark · shape: weightless test day, a centred stage then a ledger of facts per page · genre: playful · theme: custom · job: try · idea: "test day, weightless: the objects of the exam float free around one centrepiece, and every headline's last word is still being marked" · vibe: "exam objects afloat, glossy, chalk paper, bold serif"
- * paper: oklch(96.8% 0.008 266) chalk, oklch(20.9% 0.041 268) navy (the app's #10172b) · accent: oklch(52% 0.21 266), the app's signal blue · display: Gloock · body: Hanken Grotesk · hero: centred two-line head over a three.js stage, the last word scrambling through the four IELTS criteria, exam objects orbiting a microphone · nav: wordmark left, the three exams in one pill centred, Menu and a quiet start right; Menu opens a full-screen sheet of page names set large · footer: navy band, the three exams as large links over one row of pages and the legal line · imagery: the product, 5 captures; 3D exam objects built in three.js · signature: exam objects orbiting a centrepiece while the headline's last word scrambles and settles
+ * paper: oklch(96.8% 0.008 266) chalk, oklch(20.9% 0.041 268) navy (the app's #10172b) · accent: oklch(52% 0.21 266), the app's signal blue · display: Gloock · body: Hanken Grotesk · outlier: Newsreader, for the questions on the Questions and SAT pages · hero: centred two-line head over a three.js stage, the last word scrambling through the four IELTS criteria, exam objects orbiting a microphone · nav: wordmark left, the three exams in one pill centred, Menu and a quiet start right; Menu opens a full-screen sheet of page names set large · footer: navy band, the three exams as large links over one row of pages and the legal line · imagery: the product, 5 captures; 3D exam objects built in three.js · signature: exam objects orbiting a centrepiece while the headline's last word scrambles and settles
  * axes: light/high-contrast-serif/cool · posture: full palette (chalk field, navy ink and bands, blue signal, five level colours as the objects' materials) · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S5 R3 V5 · weakest: R, a 3D scene on five pages plus a scramble on every head is a lot; the scene only runs on screen, one switch pauses all of it, and reduced motion gets still frames */
 /* Hallmark · waive 80 · js/stage.js builds the objects as three.js geometry, lit and moving; no drawn image file stands in for a photograph · the user asked for floating 3D exam objects like their reference video */
@@ -202,28 +202,35 @@ html:not(.js) .motion { display: none; }
 /* try one question */
 .try { display: grid; gap: var(--space-lg); margin-top: var(--space-xl); }
 .try fieldset { margin: 0; padding: 0; border: 0; display: grid; gap: var(--space-sm); }
-.try legend { margin-bottom: var(--space-lg); padding: 0; font-family: var(--font-display); font-size: var(--text-title); line-height: 1.2; max-width: 34ch; }
-.opt { position: relative; display: flex; align-items: center; gap: var(--space-md); min-height: 52px; padding: var(--space-xs) var(--space-md); border: 1px solid var(--color-rule); border-radius: var(--radius-input); background: var(--color-paper); cursor: pointer; transition: background-color var(--dur-short) var(--ease-out); }
+.try legend { margin-bottom: var(--space-lg); padding: 0; max-width: 34ch; font-family: var(--font-outlier); font-weight: 500; font-size: var(--text-question); line-height: 1.32; letter-spacing: -0.01em; font-optical-sizing: auto; text-wrap: pretty; }
+.opt { position: relative; display: flex; align-items: center; gap: var(--space-md); min-height: 56px; padding: var(--space-xs) var(--space-md); font-size: var(--text-lg); font-variant-numeric: tabular-nums; border: 1px solid var(--color-rule); border-radius: var(--radius-input); background: var(--color-paper); cursor: pointer; transition: background-color var(--dur-short) var(--ease-out); }
 .opt:hover { background: var(--color-paper-2); }
 .opt input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-.opt b { display: inline-grid; place-items: center; width: 2rem; height: 2rem; border-radius: 8px; background: var(--color-paper-2); font-size: var(--text-sm); flex-shrink: 0; }
+.opt b { display: inline-grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 10px; background: var(--color-paper-2); font-size: var(--text-sm); font-weight: 600; flex-shrink: 0; }
 .opt:has(input:checked) { border-color: var(--color-ink); }
 .opt:has(input:checked) b { background: var(--color-ink); color: var(--color-paper); }
 .opt:has(input:focus-visible) { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 .opt.is-right { border-color: var(--color-success); background: color-mix(in oklab, var(--color-easy) 22%, var(--color-paper)); }
 .opt.is-wrong { border-color: var(--color-error); }
 .try-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-lg); }
-.try-out { min-height: 1lh; max-width: 48ch; color: var(--color-ink-2); }
+.try-out { min-height: 1lh; max-width: 46ch; font-size: var(--text-lg); line-height: 1.5; color: var(--color-ink); }
 
 /* questions */
-.qa { margin: 0; padding: 0; list-style: none; border-bottom: 1px solid var(--color-rule); }
+/* questions: numbered, set in the reading serif; answers in the body face, a size up and darker, under the question */
+.qa { --qa-num: 3.5rem; --qa-mark: 2.75rem; margin: 0; padding: 0; list-style: none; border-bottom: 1px solid var(--color-rule); counter-reset: qa; }
+.qa li { counter-increment: qa; }
 .qa details { border-top: 1px solid var(--color-rule); }
-.qa summary { display: flex; align-items: center; justify-content: space-between; gap: var(--space-lg); min-height: 44px; padding-block: var(--space-lg); cursor: pointer; list-style: none; font-family: var(--font-display); font-size: var(--text-title); line-height: 1.2; }
+.qa summary { display: grid; grid-template-columns: var(--qa-num) minmax(0, 1fr) var(--qa-mark); align-items: center; gap: var(--space-md); min-height: 44px; padding-block: var(--space-lg); cursor: pointer; list-style: none; font-family: var(--font-outlier); font-weight: 500; font-size: var(--text-question); line-height: 1.25; letter-spacing: -0.01em; font-optical-sizing: auto; text-wrap: balance; transition: color var(--dur-short) var(--ease-out); }
 .qa summary::-webkit-details-marker { display: none; }
-.qa summary::after { content: "+"; flex-shrink: 0; font-family: var(--font-body); font-size: var(--text-2xl); line-height: 1; color: var(--color-accent); transition: transform var(--dur-short) var(--ease-out); }
-.qa details[open] summary::after { transform: rotate(45deg); }
+.qa summary::before { content: counter(qa, decimal-leading-zero); font-family: var(--font-body); font-weight: 600; font-size: var(--text-sm); letter-spacing: 0; color: var(--color-muted); font-variant-numeric: tabular-nums; }
+.qa summary::after { content: "+"; display: grid; place-items: center; width: var(--qa-mark); height: var(--qa-mark); border: 1px solid var(--color-rule); border-radius: 50%; font-family: var(--font-body); font-weight: 400; font-size: var(--text-2xl); line-height: 1; color: var(--color-ink); transition: transform var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out); }
 .qa summary:hover { color: var(--color-accent); }
-.qa .a { display: grid; gap: var(--space-sm); padding: 0 0 var(--space-xl); max-width: 62ch; color: var(--color-ink-2); }
+.qa summary:hover::after { border-color: var(--color-ink); }
+.qa summary:active::after { background: var(--color-paper-2); }
+.qa details[open] summary::after { transform: rotate(45deg); background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); }
+.qa .a { padding: 0 calc(var(--qa-mark) + var(--space-md)) var(--space-xl) calc(var(--qa-num) + var(--space-md)); }
+.qa .a p { max-width: 60ch; font-size: var(--text-lg); line-height: 1.6; color: var(--color-ink-2); text-wrap: pretty; }
+.qa .a a { white-space: nowrap; font-weight: 600; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
 
 /* write to us */
 .mail { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap-columns); align-items: start; }
@@ -283,7 +290,7 @@ html:not(.js) .motion { display: none; }
 /* ---------- motion preferences ---------- */
 @media (prefers-reduced-motion: reduce) {
   .sheet[open] { animation: none; }
-  .btn, .exams a, .text-link, .rows a, .opt, .qa summary::after, .sheet-list b, .foot-exams a { transition: none; }
+  .btn, .exams a, .text-link, .rows a, .opt, .qa summary, .qa summary::after, .sheet-list b, .foot-exams a { transition: none; }
   .motion { display: none; }
 }
 
@@ -330,5 +337,9 @@ html:not(.js) .motion { display: none; }
   .sheet-list b { white-space: normal; }
   .foot-exams a { flex-direction: column; gap: var(--space-2xs); }
   .spaced li span { font-size: var(--text-xl); }
+  .qa { --qa-num: 1.75rem; --qa-mark: 2.25rem; }
+  .qa summary { gap: var(--space-sm); }
+  .qa .a { padding: 0 0 var(--space-lg) calc(var(--qa-num) + var(--space-sm)); }
+  .qa .a p, .opt, .try-out { font-size: var(--text-md); }
   .duo { grid-template-columns: minmax(0, 1fr); }
 }
